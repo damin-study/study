@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef1f6">
+<title>공부 진도</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:#eef1f6;color:#1c2536;font:16px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif}
+main{max-width:480px;margin:0 auto;padding:0 14px 28px}
+textarea,button,input{font:inherit;color:inherit}
+textarea{display:block;width:100%;resize:none;overflow:hidden}
+button{cursor:pointer;border:0;min-height:44px}
+button:disabled{opacity:.55}
+textarea:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #e39a1c;outline-offset:1px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.top{padding:14px 4px 10px;display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:21px}
+.link{background:#fff;border-radius:8px;padding:0 14px;font-size:15px;font-weight:500}
+.past{padding:12px 14px;background:#e0e5ee;border-radius:12px;font-size:15px;line-height:1.6;margin-bottom:14px}
+.past h3{font-size:14px;color:#4b5870}
+.past .r{display:flex;gap:10px}
+.past .r b{flex:none;width:34px}
+.past .r .none{color:#5b6780}
+.past .link{margin-top:8px;width:100%}
+h2{padding:0 4px 8px;font-size:18px}
+.duo{border-radius:14px;overflow:hidden;color:#fff}
+.sub{padding:11px 14px 14px}
+.m{background:#2456b8}.e{background:#b8432f}
+.sub label{display:block;margin-bottom:6px;font-size:17px;font-weight:700}
+.sub textarea{background:#fff;color:#1c2536;border:0;border-radius:8px;min-height:62px;padding:9px 11px;line-height:1.4}
+.quick{display:flex;gap:8px;margin-top:8px}
+.quick button{flex:1;border-radius:9px;padding:4px 6px;font-size:15px;background:rgba(0,0,0,.28);color:#fff}
+.main{display:block;width:100%;margin-top:12px;background:#1c2536;color:#fff;border-radius:10px;padding:13px;font-weight:700;font-size:17px}
+.msg{min-height:24px;margin:5px 4px 9px;font-size:15px;text-align:center}
+.msg.bad{color:#b0281a;font-weight:700}
+.msg.good{color:#1d6b3f;font-weight:700}
+.cm label{display:block;font-size:15px;font-weight:700;margin-bottom:6px;padding-left:4px}
+.cm div{display:flex;gap:8px;align-items:flex-end}
+.cm textarea{flex:1;min-height:48px;border:1px solid #b9c2d2;border-radius:10px;background:#fff;padding:11px}
+.cm button{flex:none;width:64px;min-height:48px;border-radius:10px;background:#cfd7e6;font-weight:700}
+.past .cm{margin-top:10px}.past .cm button{background:#fff}
+#login{padding-top:22vh}
+#login h1{font-size:24px;margin-bottom:6px}
+#login input{width:100%;height:54px;margin-top:16px;border:1px solid #b9c2d2;border-radius:10px;background:#fff;padding:0 14px;font-size:18px}
+</style>
+</head>
+<body>
+
+<main id="login" hidden>
+  <h1>공부 진도</h1>
+  <p>가족 비밀번호를 넣어 주세요. 이 폰에서는 처음 한 번만 물어봐요.</p>
+  <form id="loginForm">
+    <input id="pin" type="password" aria-label="가족 비밀번호" autocomplete="off">
+    <button class="main">들어가기</button>
+  </form>
+  <p class="msg" id="loginMsg" role="status"></p>
+</main>
+
+<main id="home" hidden>
+  <div class="top"><h1>공부 진도</h1><button class="link" id="openHist">지난 기록</button></div>
+  <section class="past">
+    <div id="yest"></div>
+    <button class="link" id="openYc">어제 댓글 쓰기</button>
+    <div class="cm" id="ycBox" hidden>
+      <label for="yc">어제 공부에 댓글</label>
+      <div><textarea id="yc" maxlength="500" rows="1" placeholder="응원 한마디"></textarea><button id="saveYc">등록</button></div>
+    </div>
+  </section>
+
+  <h2 id="todayTitle">오늘</h2>
+  <div class="duo">
+    <div class="sub m">
+      <label for="math">수학</label>
+      <textarea id="math" maxlength="500" rows="2" placeholder="오늘 한 것을 적어요"></textarea>
+      <div class="quick"><button data-prev="math"></button><button data-rest="math">오늘은 쉬었어요</button></div>
+    </div>
+    <div class="sub e">
+      <label for="eng">영어</label>
+      <textarea id="eng" maxlength="500" rows="2" placeholder="오늘 한 것을 적어요"></textarea>
+      <div class="quick"><button data-prev="eng"></button><button data-rest="eng">오늘은 쉬었어요</button></div>
+    </div>
+  </div>
+  <button class="main" id="saveStudy">저장</button>
+  <p class="msg" id="msg" role="status"></p>
+
+  <div class="cm">
+    <label for="tc">엄마 아빠 댓글</label>
+    <div><textarea id="tc" maxlength="500" rows="1" placeholder="응원 한마디"></textarea><button id="saveTc">등록</button></div>
+  </div>
+</main>
+
+<main id="hist" hidden>
+  <div class="top"><h1>지난 기록</h1><button class="link" id="closeHist">돌아가기</button></div>
+  <div id="histList"></div>
+</main>
+
+<script>
+// ★ Apps Script 배포 후 나오는 웹 앱 URL(https://script.google.com/macros/s/.../exec)을 따옴표 안에 넣는다.
+const API = 'https://script.google.com/macros/s/AKfycbz3iSbecl8peExqN_41uFIdlW2qCaVpHjICH4Bhjx7khrNNk5A9sCMFVxDrrqOay0Rh/exec';
+
+const REST = '쉬었어요';
+const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }
+};
+let pin = store.get('study.pin') || '';
+let data = null;                                  // 서버에서 받은 마지막 자료
+let busy = false;
+const base = { math: '', eng: '', tc: '', yc: '' }; // 각 칸의 "저장된 값". 다르면 아직 저장 안 한 글
+
+const ERR = {
+  net: '인터넷 연결을 확인하고 다시 눌러 주세요. 쓴 글은 그대로 있어요.',
+  pin: '비밀번호가 달라요.',
+  locked: '비밀번호를 여러 번 틀렸어요. 10분 뒤에 다시 해 주세요.',
+  server: '저장소에 문제가 생겼어요. 잠시 뒤 다시 눌러 주세요.',
+  date: '날짜가 바뀌었어요. 확인하고 다시 저장해 주세요.',
+  conflict: '그 사이 다른 댓글이 달려서 아래에 이어 붙였어요. 확인하고 다시 등록해 주세요.',
+  noapi: 'index.html 의 API 주소가 비어 있어요.'
+};
+
+async function call(action, body) {
+  if (!API) return { ok: false, error: 'noapi' };
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 30000);
+  try {
+    // Content-Type 을 지정하지 않아야(text/plain) Apps Script 가 다른 주소에서 온 요청을 받는다
+    const r = await fetch(API, { method: 'POST', signal: ctl.signal, body: JSON.stringify({ pin, action, ...body }) });
+    return await r.json();
+  } catch {
+    return { ok: false, error: 'net' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function say(text, kind) { $('msg').textContent = text; $('msg').className = 'msg ' + (kind || ''); }
+function view(id) { for (const v of ['login', 'home', 'hist']) $(v).hidden = v !== id; scrollTo(0, 0); if (id === 'home') growAll(); }
+function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+function growAll() { for (const k in base) grow($(k)); }
+function dayName(d) {
+  const [y, m, n] = d.split('-').map(Number);
+  return `${m}월 ${n}일 (${'일월화수목금토'[new Date(y, m - 1, n).getDay()]})`;
+}
+const find = d => data.days.find(x => x.date === d) || { math: '', eng: '', comment: '' };
+
+function lines(box, title, d) {
+  const h = document.createElement('h3');
+  h.textContent = title;
+  box.replaceChildren(h);
+  for (const [name, val] of [['수학', d.math], ['영어', d.eng], ['댓글', d.comment]]) {
+    if (name === '댓글' && !val) continue;
+    const r = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span');
+    r.className = 'r'; b.textContent = name; s.textContent = val || '기록 없음'; s.className = val ? 'text' : 'none';
+    r.append(b, s); box.append(r);
+  }
+}
+
+// 저장 안 한 글은 지키고, 나머지 칸만 새 값으로 바꾼다
+function put(k, v) {
+  if ($(k).value === base[k]) $(k).value = v;
+  base[k] = v;
+}
+
+function apply(d) {
+  data = d;
+  const t = find(d.today), y = find(d.yesterday);
+  $('todayTitle').textContent = '오늘, ' + dayName(d.today);
+  lines($('yest'), '어제, ' + dayName(d.yesterday), y);
+  put('math', t.math); put('eng', t.eng); put('tc', t.comment); put('yc', y.comment);
+  $('openYc').textContent = y.comment ? '어제 댓글 고치기' : '어제 댓글 쓰기';
+
+  for (const b of document.querySelectorAll('[data-prev]')) {
+    const k = b.dataset.prev;
+    const last = d.days.find(x => x.date < d.today && x[k] && x[k] !== REST);
+    b.hidden = !last;
+    if (last) {
+      b.textContent = last.date === d.yesterday ? '어제 것 가져오기' : '지난번 것 가져오기';
+      b.onclick = () => { $(k).value = last[k]; edited(); $(k).focus(); };
+    }
+  }
+
+  const list = $('histList');
+  list.replaceChildren();
+  for (const x of d.days.filter(x => x.date < d.today)) {
+    const c = document.createElement('section');
+    c.className = 'past';
+    lines(c, dayName(x.date), x);
+    list.append(c);
+  }
+  if (!list.children.length) list.textContent = '아직 지난 기록이 없어요.';
+  growAll();
+}
+
+const dirty = () => $('math').value !== base.math || $('eng').value !== base.eng;
+function edited() {
+  store.set('study.draft', dirty() ? JSON.stringify({ date: data.today, math: $('math').value, eng: $('eng').value }) : null);
+  say(dirty() ? '아직 저장 안 했어요.' : '');
+  growAll();
+}
+
+function setBusy(on) {
+  busy = on;
+  for (const id of ['saveStudy', 'saveTc', 'saveYc']) $(id).disabled = on || !data;
+}
+
+function needLogin(r) {
+  if (!['pin', 'locked'].includes(r.error)) return false;
+  $('loginMsg').textContent = pin ? ERR[r.error] : '';
+  $('loginMsg').className = 'msg bad';
+  view('login');
+  return true;
+}
+
+async function load() {
+  if (busy) return;
+  setBusy(true);
+  const first = !data;
+  if (first) say('불러오는 중...');
+  const r = await call('load');
+  if (r.ok) {
+    store.set('study.pin', pin);
+    apply(r);
+    if (first) {
+      say('');
+      let d = null;
+      try { d = JSON.parse(store.get('study.draft')); } catch {}
+      if (d && d.date === r.today) { $('math').value = d.math; $('eng').value = d.eng; edited(); }
+    }
+    if (!$('login').hidden) view('home');
+  } else if (!needLogin(r) && first) {
+    say(r.error === 'net' ? '불러오지 못했어요. 인터넷을 확인하고 앱을 다시 열어 주세요.' : ERR[r.error] || ERR.server, 'bad');
+    $('loginMsg').textContent = ERR[r.error] || ERR.server;
+  }
+  setBusy(false);
+}
+
+async function save(btn, action, body, keys, done) {
+  if (busy || !data) return;
+  setBusy(true);
+  const label = btn.textContent;
+  btn.textContent = '저장 중';
+  say('저장하는 중...');
+  const sent = keys.map(k => $(k).value);
+  const r = await call(action, body);
+  btn.textContent = label;
+  if (r.ok) {
+    keys.forEach((k, i) => { base[k] = sent[i]; });
+    apply(r);
+    if (action === 'study') { store.set('study.draft', null); if (dirty()) edited(); else say(done, 'good'); }
+    else say(done, 'good');
+  } else if (!needLogin(r)) {
+    if (r.error === 'conflict') {
+      const k = keys[0], mine = $(k).value;
+      $(k).value = base[k];
+      apply(r);
+      $(k).value = base[k] ? base[k] + '\n' + mine : mine;
+      grow($(k));
+    } else if (r.days) apply(r);
+    say(ERR[r.error] || ERR.server, 'bad');
+  }
+  setBusy(false);
+}
+
+$('saveStudy').onclick = () => {
+  if (!$('math').value.trim() && !$('eng').value.trim()) return say('수학이나 영어 중 하나는 적어 주세요.', 'bad');
+  save($('saveStudy'), 'study', { date: data.today, math: $('math').value, eng: $('eng').value }, ['math', 'eng'], '저장했어요. 오늘도 수고했어요!');
+};
+$('saveTc').onclick = () => save($('saveTc'), 'comment', { date: data.today, comment: $('tc').value, base: base.tc }, ['tc'], '댓글을 남겼어요.');
+$('saveYc').onclick = () => save($('saveYc'), 'comment', { date: data.yesterday, comment: $('yc').value, base: base.yc }, ['yc'], '어제 공부에 댓글을 남겼어요.');
+$('openYc').onclick = () => { $('ycBox').hidden = false; $('openYc').hidden = true; grow($('yc')); $('yc').focus(); };
+for (const b of document.querySelectorAll('[data-rest]')) b.onclick = () => { $(b.dataset.rest).value = REST; if (data) edited(); };
+for (const k in base) $(k).addEventListener('input', () => { grow($(k)); if (data && (k === 'math' || k === 'eng')) edited(); });
+// 폰의 뒤로가기 버튼으로도 지난 기록에서 돌아오게
+$('openHist').onclick = () => { if (data) { history.pushState(1, ''); view('hist'); } };
+$('closeHist').onclick = () => history.back();
+onpopstate = () => { if (!$('hist').hidden) view('home'); };
+$('loginForm').onsubmit = e => {
+  e.preventDefault();
+  if (busy || !$('pin').value) return;
+  pin = $('pin').value;
+  $('loginMsg').className = 'msg bad';
+  $('loginMsg').textContent = '확인하는 중...';
+  load();
+};
+// 앱을 다시 꺼내 보면 새 내용(댓글, 바뀐 날짜)을 가져온다
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('login').hidden) load(); });
+
+// 비밀번호 화면은 Code.gs 에 PIN 을 넣었을 때만 나온다
+view('home');
+setBusy(false);
+load();
+</script>
+</body>
+</html>
