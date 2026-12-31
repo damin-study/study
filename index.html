@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#eef1f6">
-<title>공부 진도</title>
+<meta name="theme-color" content="#f8f5fd">
+<title>우리딸 공부 진도</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -13,7 +13,7 @@
 :root{color-scheme:light}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-body{background:#eef1f6;color:#1c2536;font:16px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif}
+body{background:#f8f5fd;color:#352d4d;font:16px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif}
 main{max-width:480px;margin:0 auto;padding:0 14px 28px}
 textarea,button,input{font:inherit;color:inherit}
 textarea{display:block;width:100%;resize:none;overflow:hidden}
@@ -24,38 +24,54 @@ textarea:focus-visible,input:focus-visible,button:focus-visible{outline:3px soli
 .top{padding:14px 4px 10px;display:flex;justify-content:space-between;align-items:center}
 .top h1{font-size:21px}
 .link{background:#fff;border-radius:8px;padding:0 14px;font-size:15px;font-weight:500}
-.past{padding:12px 14px;background:#e0e5ee;border-radius:12px;font-size:15px;line-height:1.6;margin-bottom:14px}
-.past h3{font-size:14px;color:#4b5870}
+.past{padding:12px 14px;background:#ebe4f8;border-radius:12px;font-size:15px;line-height:1.6;margin-bottom:14px}
+.past.now{background:#fff;border:2px solid #d8ccf5}
+.past h3{font-size:14px;color:#352d4d}
 .past .r{display:flex;gap:10px}
 .past .r b{flex:none;width:34px}
-.past .r .none{color:#5b6780}
+.past .r .none{color:#5d5378}
 .past .link{margin-top:8px;width:100%}
 h2{padding:0 4px 8px;font-size:18px}
-.duo{border-radius:14px;overflow:hidden;color:#fff}
-.sub{padding:11px 14px 14px}
-.m{background:#2456b8}.e{background:#b8432f}
-.sub label{display:block;margin-bottom:6px;font-size:17px;font-weight:700}
-.sub textarea{background:#fff;color:#1c2536;border:0;border-radius:8px;min-height:62px;padding:9px 11px;line-height:1.4}
-.quick{display:flex;gap:8px;margin-top:8px}
-.quick button{flex:1;border-radius:9px;padding:4px 6px;font-size:15px;background:rgba(0,0,0,.28);color:#fff}
-.main{display:block;width:100%;margin-top:12px;background:#1c2536;color:#fff;border-radius:10px;padding:13px;font-weight:700;font-size:17px}
+.duo{border-radius:14px;overflow:hidden}
+.sub{padding:5px 14px 14px}
+.m{background:#d8ccf5}.e{background:#bfe8d8}
+.head{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:4px}
+.sub label{font-size:17px;font-weight:700}
+.sub textarea{background:#fff;border:0;border-radius:8px;min-height:62px;padding:9px 11px;line-height:1.4}
+.head button{border-radius:9px;padding:0 14px;font-size:15px;background:rgba(255,255,255,.55)}
+.main{display:block;width:100%;margin-top:12px;background:#6a559f;color:#fff;border-radius:10px;padding:13px;font-weight:700;font-size:17px}
 .msg{min-height:24px;margin:5px 4px 9px;font-size:15px;text-align:center}
 .msg.bad{color:#b0281a;font-weight:700}
 .msg.good{color:#1d6b3f;font-weight:700}
 .cm label{display:block;font-size:15px;font-weight:700;margin-bottom:6px;padding-left:4px}
 .cm div{display:flex;gap:8px;align-items:flex-end}
-.cm textarea{flex:1;min-height:48px;border:1px solid #b9c2d2;border-radius:10px;background:#fff;padding:11px}
-.cm button{flex:none;width:64px;min-height:48px;border-radius:10px;background:#cfd7e6;font-weight:700}
+.cm textarea{flex:1;min-height:48px;border:1px solid #b5a9d3;border-radius:10px;background:#fff;padding:11px}
+.cm button{flex:none;width:64px;min-height:48px;border-radius:10px;background:#d8ccf5;font-weight:700}
 .past .cm{margin-top:10px}.past .cm button{background:#fff}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button{flex:1;background:#fff;border-radius:9px;font-size:15px}
+.seg button[aria-pressed=true]{background:#6a559f;color:#fff;font-weight:700}
+.range{display:flex;gap:8px;margin-bottom:10px}
+.range label{flex:1;min-width:0;font-size:14px;font-weight:700}
+.range input{display:block;width:100%;min-height:44px;margin-top:3px;border:1px solid #b5a9d3;border-radius:9px;background:#fff;padding:0 8px;font-size:15px;font-weight:400}
+.sum{font-size:14px;margin:0 4px 8px}
+.cm .emo{gap:4px;margin-top:6px}
+.cm .emo button{flex:1;width:auto;min-width:0;min-height:44px;padding:0;background:#fff;border-radius:9px;font-size:22px;line-height:1}
+.cm .emo svg{display:block;width:100%;height:42px}
+.cm .tray{gap:6px;margin-top:6px;flex-wrap:wrap}
+.cm .tray button{position:relative;width:72px;height:72px;padding:4px;background:#fff;border:2px solid #d8ccf5;border-radius:12px}
+.cm .tray svg{display:block;width:100%;height:100%}
+.cm .tray button::after{content:"×";position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#6a559f;color:#fff;font-size:16px;line-height:21px}
+.char svg{display:inline-block;width:76px;height:76px;vertical-align:middle}
 #login{padding-top:22vh}
 #login h1{font-size:24px;margin-bottom:6px}
-#login input{width:100%;height:54px;margin-top:16px;border:1px solid #b9c2d2;border-radius:10px;background:#fff;padding:0 14px;font-size:18px}
+#login input{width:100%;height:54px;margin-top:16px;border:1px solid #b5a9d3;border-radius:10px;background:#fff;padding:0 14px;font-size:18px}
 </style>
 </head>
 <body>
 
 <main id="login" hidden>
-  <h1>공부 진도</h1>
+  <h1>우리딸 공부 진도</h1>
   <p>가족 비밀번호를 넣어 주세요. 이 폰에서는 처음 한 번만 물어봐요.</p>
   <form id="loginForm">
     <input id="pin" type="password" aria-label="가족 비밀번호" autocomplete="off">
@@ -65,7 +81,7 @@ h2{padding:0 4px 8px;font-size:18px}
 </main>
 
 <main id="home" hidden>
-  <div class="top"><h1>공부 진도</h1><button class="link" id="openHist">지난 기록</button></div>
+  <div class="top"><h1>우리딸 공부 진도</h1><button class="link" id="openHist">지난 기록</button></div>
   <section class="past">
     <div id="yest"></div>
     <button class="link" id="openYc">어제 댓글 쓰기</button>
@@ -75,17 +91,17 @@ h2{padding:0 4px 8px;font-size:18px}
     </div>
   </section>
 
+  <section class="past now" id="tod" hidden></section>
+
   <h2 id="todayTitle">오늘</h2>
   <div class="duo">
     <div class="sub m">
-      <label for="math">수학</label>
+      <div class="head"><label for="math">수학</label><button data-prev="math" hidden></button></div>
       <textarea id="math" maxlength="500" rows="2" placeholder="오늘 한 것을 적어요"></textarea>
-      <div class="quick"><button data-prev="math"></button><button data-rest="math">오늘은 쉬었어요</button></div>
     </div>
     <div class="sub e">
-      <label for="eng">영어</label>
+      <div class="head"><label for="eng">영어</label><button data-prev="eng" hidden></button></div>
       <textarea id="eng" maxlength="500" rows="2" placeholder="오늘 한 것을 적어요"></textarea>
-      <div class="quick"><button data-prev="eng"></button><button data-rest="eng">오늘은 쉬었어요</button></div>
     </div>
   </div>
   <button class="main" id="saveStudy">저장</button>
@@ -99,6 +115,13 @@ h2{padding:0 4px 8px;font-size:18px}
 
 <main id="hist" hidden>
   <div class="top"><h1>지난 기록</h1><button class="link" id="closeHist">돌아가기</button></div>
+  <div class="seg" role="group" aria-label="기간 고르기">
+    <button data-span="week">1주일</button><button data-span="month">1달</button><button data-span="custom">기간 선택</button>
+  </div>
+  <div class="range" id="range" hidden>
+    <label>시작<input type="date" id="from"></label><label>끝<input type="date" id="to"></label>
+  </div>
+  <p class="sum" id="histSum" role="status"></p>
   <div id="histList"></div>
 </main>
 
@@ -106,7 +129,22 @@ h2{padding:0 4px 8px;font-size:18px}
 // ★ Apps Script 배포 후 나오는 웹 앱 URL(https://script.google.com/macros/s/.../exec)을 따옴표 안에 넣는다.
 const API = 'https://script.google.com/macros/s/AKfycbz3iSbecl8peExqN_41uFIdlW2qCaVpHjICH4Bhjx7khrNNk5A9sCMFVxDrrqOay0Rh/exec';
 
+const EMOJI = ['👍', '❤️', '🎉', '👏', '💪', '😍', '😊', '⭐']; // 댓글 칸 아래에 나오는 이모티콘
+// 캐릭터 이모티콘: 댓글에는 [기쁨]처럼 글자로 저장하고, 보여줄 때 그림으로 바꾼다 (원본: design/캐릭터/make.py)
+const CHAR = {
+  "기쁨": ["<g stroke=\"#3a2a33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M64 107q10 -13 20 0\"/><path d=\"M116 107q10 -13 20 0\"/><\/g><path d=\"M84 134q16 20 32 0z\" fill=\"#c8455c\" stroke=\"#3a2a33\" stroke-width=\"4\" stroke-linejoin=\"round\"/>", ""],
+  "사랑": ["<path transform=\"translate(74 105) scale(1.15)\" d=\"M0 9C-14 -1 -9 -11 -4 -10C-1 -10 0 -6 0 -6C0 -6 1 -10 4 -10C9 -11 14 -1 0 9Z\" fill=\"#ef5573\"/><path transform=\"translate(126 105) scale(1.15)\" d=\"M0 9C-14 -1 -9 -11 -4 -10C-1 -10 0 -6 0 -6C0 -6 1 -10 4 -10C9 -11 14 -1 0 9Z\" fill=\"#ef5573\"/><path d=\"M84 134q16 20 32 0z\" fill=\"#c8455c\" stroke=\"#3a2a33\" stroke-width=\"4\" stroke-linejoin=\"round\"/>", "<path transform=\"translate(26 42) scale(1.3)\" d=\"M0 9C-14 -1 -9 -11 -4 -10C-1 -10 0 -6 0 -6C0 -6 1 -10 4 -10C9 -11 14 -1 0 9Z\" fill=\"#ef5573\"/><path transform=\"translate(176 34) scale(1)\" d=\"M0 9C-14 -1 -9 -11 -4 -10C-1 -10 0 -6 0 -6C0 -6 1 -10 4 -10C9 -11 14 -1 0 9Z\" fill=\"#ef5573\"/>"],
+  "최고": ["<circle cx=\"74\" cy=\"104\" r=\"7\" fill=\"#2b2028\"/><circle cx=\"76.5\" cy=\"101\" r=\"2.4\" fill=\"#fff\"/><circle cx=\"126\" cy=\"104\" r=\"7\" fill=\"#2b2028\"/><circle cx=\"128.5\" cy=\"101\" r=\"2.4\" fill=\"#fff\"/><path d=\"M86 136q14 13 28 0\" stroke=\"#3a2a33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>", "<g transform=\"translate(166 160)\" stroke=\"#3a2a33\" stroke-width=\"4\" stroke-linejoin=\"round\" fill=\"#fbdcc6\"><path d=\"M-14 -4h8l8 -22q9 0 7 12l-2 8h12q6 1 5 7l-4 18q-1 5 -7 5h-27z\"/><\/g>"],
+  "슬픔": ["<circle cx=\"74\" cy=\"106\" r=\"7\" fill=\"#2b2028\"/><circle cx=\"76.5\" cy=\"103\" r=\"2.4\" fill=\"#fff\"/><circle cx=\"126\" cy=\"106\" r=\"7\" fill=\"#2b2028\"/><circle cx=\"128.5\" cy=\"103\" r=\"2.4\" fill=\"#fff\"/><g stroke=\"#3a2a33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M64 84L84 78M136 84L116 78\"/><\/g><path d=\"M88 143q12 -12 24 0\" stroke=\"#3a2a33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>", "<path d=\"M66 122q-9 14 0 17q9 -3 0 -17zM134 122q-9 14 0 17q9 -3 0 -17z\" fill=\"#6bb8ee\"/>"],
+  "우울": ["<g stroke=\"#3a2a33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M64 104h20M116 104h20\"/><\/g><g stroke=\"#3a2a33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M64 88L84 82M136 88L116 82\"/><\/g><path d=\"M90 141h20\" stroke=\"#3a2a33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>", "<path d=\"M20 44a13 13 0 0 1 9 -24a17 17 0 0 1 32 1a12 12 0 0 1 3 23z\" fill=\"#a9b1c4\"/><g stroke=\"#7f9fd0\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M28 52l-3 9M42 52l-3 9M56 52l-3 9\"/><\/g>"],
+  "화남": ["<circle cx=\"74\" cy=\"106\" r=\"7\" fill=\"#2b2028\"/><circle cx=\"76.5\" cy=\"103\" r=\"2.4\" fill=\"#fff\"/><circle cx=\"126\" cy=\"106\" r=\"7\" fill=\"#2b2028\"/><circle cx=\"128.5\" cy=\"103\" r=\"2.4\" fill=\"#fff\"/><g stroke=\"#3a2a33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M64 78L84 88M136 78L116 88\"/><\/g><path d=\"M88 142q12 -11 24 0\" stroke=\"#3a2a33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>", "<g stroke=\"#e2473f\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M160 22q1 11 -10 12M170 22q-1 11 10 12M160 52q1 -11 -10 -12M170 52q-1 -11 10 -12\"/><\/g>"],
+  "졸림": ["<g stroke=\"#3a2a33\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M64 101q10 13 20 0\"/><path d=\"M116 101q10 13 20 0\"/><\/g><ellipse cx=\"100\" cy=\"139\" rx=\"7\" ry=\"8\" fill=\"#c8455c\" stroke=\"#3a2a33\" stroke-width=\"4\"/>", "<g fill=\"#6a559f\" font-family=\"Arial\" font-weight=\"700\"><text x=\"150\" y=\"48\" font-size=\"24\">z<\/text><text x=\"166\" y=\"34\" font-size=\"32\">Z<\/text><\/g>"],
+  "놀람": ["<circle cx=\"74\" cy=\"104\" r=\"11\" fill=\"#fff\" stroke=\"#3a2a33\" stroke-width=\"3\"/><circle cx=\"74\" cy=\"104\" r=\"5\" fill=\"#2b2028\"/><circle cx=\"126\" cy=\"104\" r=\"11\" fill=\"#fff\" stroke=\"#3a2a33\" stroke-width=\"3\"/><circle cx=\"126\" cy=\"104\" r=\"5\" fill=\"#2b2028\"/><ellipse cx=\"100\" cy=\"141\" rx=\"9\" ry=\"11\" fill=\"#c8455c\" stroke=\"#3a2a33\" stroke-width=\"4\"/>", "<g fill=\"#f2a93b\"><path d=\"M168 18l12 3l-6 28h-6zM167 55h9v9h-9z\"/><\/g>"]
+};
+const CHAR_BASE = ["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M52 200q2 -30 34 -32h28q32 2 34 32z\" fill=\"#a9d3ae\"/><path d=\"M86 150h28v20q-14 12 -28 0z\" fill=\"#f3cbb2\"/><path d=\"M100 22C48 20 28 62 29 104C29 132 24 150 18 160Q40 172 62 162L138 162Q160 172 180 160C174 150 171 132 171 104C172 62 152 20 100 22Z\" fill=\"#2c2530\"/><ellipse cx=\"100\" cy=\"108\" rx=\"55\" ry=\"53\" fill=\"#fbdcc6\"/><path d=\"M108 34C80 40 52 62 42 112C34 80 44 34 100 26C156 34 166 80 158 112C150 78 134 50 108 34Z\" fill=\"#2c2530\"/><path d=\"M60 48q14 -13 30 -14\" stroke=\"#6b5f76\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"60\" cy=\"128\" rx=\"9\" ry=\"5.500\" fill=\"#f7a9a5\" opacity=\".75\"/><ellipse cx=\"140\" cy=\"128\" rx=\"9\" ry=\"5.500\" fill=\"#f7a9a5\" opacity=\".75\"/>", "<g stroke=\"#94455a\" stroke-width=\"4.500\" fill=\"#fff\" fill-opacity=\".12\"><rect x=\"53\" y=\"87\" width=\"41\" height=\"34\" rx=\"15\"/><rect x=\"106\" y=\"87\" width=\"41\" height=\"34\" rx=\"15\"/><path d=\"M94 101q6 -5 12 0\" fill=\"none\"/><\/g>", "<\/svg>"];
+const charSvg = n => CHAR_BASE[0] + CHAR[n][0] + CHAR_BASE[1] + CHAR[n][1] + CHAR_BASE[2];
 const REST = '쉬었어요';
+const SPAN = { week: 7, month: 30 }; // 지난 기록에 보여줄 날짜 수(어제부터)
 const $ = id => document.getElementById(id);
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -148,9 +186,40 @@ function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 
 function growAll() { for (const k in base) grow($(k)); }
 function dayName(d) {
   const [y, m, n] = d.split('-').map(Number);
-  return `${m}월 ${n}일 (${'일월화수목금토'[new Date(y, m - 1, n).getDay()]})`;
+  const yy = data && y !== +data.today.slice(0, 4) ? y + '년 ' : ''; // 올해가 아니면 연도도 표시
+  return `${yy}${m}월 ${n}일 (${'일월화수목금토'[new Date(y, m - 1, n).getDay()]})`;
+}
+function daysBefore(d, n) {
+  const [y, m, day] = d.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, day - n)).toISOString().slice(0, 10);
 }
 const find = d => data.days.find(x => x.date === d) || { math: '', eng: '', comment: '' };
+
+// 댓글 끝에 붙은 [기쁨][사랑]을 글과 캐릭터로 나눈다
+const TAIL = new RegExp(`^([^]*?)((?:\\[(?:${Object.keys(CHAR).join('|')})\\])*)$`);
+function splitChars(v) {
+  const m = TAIL.exec(v);
+  return [m[1], m[2] ? m[2].slice(1, -1).split('][') : []];
+}
+function mergeComment(a, b) {
+  const [ta, ca] = splitChars(a), [tb, cb] = splitChars(b);
+  return [ta, tb].filter(Boolean).join('\n') + [...ca, ...cb].map(n => `[${n}]`).join('');
+}
+
+// 댓글 글자 속의 [기쁨] 등을 그림으로 바꿔 넣는다. 나머지는 글자 그대로
+function putComment(el, text) {
+  for (const part of text.split(/(\[[^\[\]]+\])/)) {
+    const n = part.slice(1, -1);
+    if (part[0] === '[' && Object.hasOwn(CHAR, n)) {
+      const s = document.createElement('span');
+      s.className = 'char';
+      s.setAttribute('role', 'img');
+      s.setAttribute('aria-label', n);
+      s.innerHTML = charSvg(n);
+      el.append(s);
+    } else el.append(part);
+  }
+}
 
 function lines(box, title, d) {
   const h = document.createElement('h3');
@@ -159,7 +228,7 @@ function lines(box, title, d) {
   for (const [name, val] of [['수학', d.math], ['영어', d.eng], ['댓글', d.comment]]) {
     if (name === '댓글' && !val) continue;
     const r = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span');
-    r.className = 'r'; b.textContent = name; s.textContent = val || '기록 없음'; s.className = val ? 'text' : 'none';
+    r.className = 'r'; b.textContent = name; if (name === '댓글') putComment(s, val); else s.textContent = val || '기록 없음'; s.className = val ? 'text' : 'none';
     r.append(b, s); box.append(r);
   }
 }
@@ -175,6 +244,9 @@ function apply(d) {
   const t = find(d.today), y = find(d.yesterday);
   $('todayTitle').textContent = '오늘, ' + dayName(d.today);
   lines($('yest'), '어제, ' + dayName(d.yesterday), y);
+  // 오늘 저장한 것이 있으면 어제 기록 바로 아래에 보여준다
+  $('tod').hidden = !(t.math || t.eng || t.comment);
+  lines($('tod'), '오늘, ' + dayName(d.today) + (t.math || t.eng ? ' 저장됨' : ''), t);
   put('math', t.math); put('eng', t.eng); put('tc', t.comment); put('yc', y.comment);
   $('openYc').textContent = y.comment ? '어제 댓글 고치기' : '어제 댓글 쓰기';
 
@@ -188,16 +260,29 @@ function apply(d) {
     }
   }
 
+  renderHist();
+  growAll();
+}
+
+let span = 'week';
+function renderHist() {
+  for (const b of document.querySelectorAll('[data-span]')) b.setAttribute('aria-pressed', b.dataset.span === span);
+  $('range').hidden = span !== 'custom';
+  $('from').max = $('to').max = data.today;
+  const from = span === 'custom' ? $('from').value : daysBefore(data.today, SPAN[span]);
+  const to = span === 'custom' ? $('to').value : data.yesterday;
   const list = $('histList');
   list.replaceChildren();
-  for (const x of d.days.filter(x => x.date < d.today)) {
+  if (!from || !to) { $('histSum').textContent = '시작과 끝 날짜를 골라 주세요.'; return; }
+  if (from > to) { $('histSum').textContent = '시작 날짜가 끝 날짜보다 늦어요.'; return; }
+  const days = data.days.filter(x => x.date >= from && x.date <= to);
+  $('histSum').textContent = `${dayName(from)} ~ ${dayName(to)}: ` + (days.length ? `기록 ${days.length}일` : '기록이 없어요.');
+  for (const x of days) {
     const c = document.createElement('section');
     c.className = 'past';
     lines(c, dayName(x.date), x);
     list.append(c);
   }
-  if (!list.children.length) list.textContent = '아직 지난 기록이 없어요.';
-  growAll();
 }
 
 const dirty = () => $('math').value !== base.math || $('eng').value !== base.eng;
@@ -255,14 +340,14 @@ async function save(btn, action, body, keys, done) {
   if (r.ok) {
     keys.forEach((k, i) => { base[k] = sent[i]; });
     apply(r);
-    if (action === 'study') { store.set('study.draft', null); if (dirty()) edited(); else say(done, 'good'); }
+    if (action === 'study') { store.set('study.draft', null); if (dirty()) edited(); else { say(done, 'good'); document.activeElement.blur(); scrollTo({ top: 0, behavior: 'smooth' }); } }
     else say(done, 'good');
   } else if (!needLogin(r)) {
     if (r.error === 'conflict') {
       const k = keys[0], mine = $(k).value;
       $(k).value = base[k];
       apply(r);
-      $(k).value = base[k] ? base[k] + '\n' + mine : mine;
+      $(k).value = mergeComment(base[k], mine);
       grow($(k));
     } else if (r.days) apply(r);
     say(ERR[r.error] || ERR.server, 'bad');
@@ -277,10 +362,60 @@ $('saveStudy').onclick = () => {
 $('saveTc').onclick = () => save($('saveTc'), 'comment', { date: data.today, comment: $('tc').value, base: base.tc }, ['tc'], '댓글을 남겼어요.');
 $('saveYc').onclick = () => save($('saveYc'), 'comment', { date: data.yesterday, comment: $('yc').value, base: base.yc }, ['yc'], '어제 공부에 댓글을 남겼어요.');
 $('openYc').onclick = () => { $('ycBox').hidden = false; $('openYc').hidden = true; grow($('yc')); $('yc').focus(); };
-for (const b of document.querySelectorAll('[data-rest]')) b.onclick = () => { $(b.dataset.rest).value = REST; if (data) edited(); };
 for (const k in base) $(k).addEventListener('input', () => { grow($(k)); if (data && (k === 'math' || k === 'eng')) edited(); });
+// 댓글 칸 아래에 이모티콘 줄을 붙인다
+for (const box of document.querySelectorAll('.cm')) {
+  const t = box.querySelector('textarea');
+  // 고른 캐릭터는 글 칸 아래에 그림으로 보여주고, t.value 는 "글 + [기쁨]" 을 합친 값으로 다룬다
+  const tray = document.createElement('div'), text = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+  let chars = [];
+  const drawTray = () => {
+    tray.hidden = !chars.length;
+    tray.replaceChildren(...chars.map((n, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = charSvg(n);
+      b.setAttribute('aria-label', n + ' 빼기');
+      b.onpointerdown = b.onmousedown = ev => ev.preventDefault();
+      b.onclick = () => { chars.splice(i, 1); drawTray(); };
+      return b;
+    }));
+  };
+  Object.defineProperty(t, 'value', {
+    get() { return text.get.call(t) + chars.map(n => `[${n}]`).join(''); },
+    set(v) { const [s, c] = splitChars(v); text.set.call(t, s); chars = c; drawTray(); }
+  });
+  tray.className = 'tray';
+  drawTray();
+  box.append(tray);
+  for (const set of [EMOJI, Object.keys(CHAR).map(n => `[${n}]`)]) {
+  const row = document.createElement('div');
+  row.className = 'emo';
+  for (const e of set) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    if (set === EMOJI) b.textContent = e; else { b.innerHTML = charSvg(e.slice(1, -1)); b.title = e.slice(1, -1); }
+    b.setAttribute('aria-label', '이모티콘 ' + e);
+    b.onpointerdown = b.onmousedown = ev => ev.preventDefault(); // 키보드가 닫히지 않게
+    b.onclick = () => {
+      if (t.value.length + e.length > t.maxLength) return;
+      if (set !== EMOJI) { chars.push(e.slice(1, -1)); drawTray(); return; }
+      t.setRangeText(e, t.selectionStart, t.selectionEnd, 'end');
+      grow(t);
+    };
+    row.append(b);
+  }
+  box.append(row);
+  }
+}
 // 폰의 뒤로가기 버튼으로도 지난 기록에서 돌아오게
-$('openHist').onclick = () => { if (data) { history.pushState(1, ''); view('hist'); } };
+for (const b of document.querySelectorAll('[data-span]')) b.onclick = () => {
+  span = b.dataset.span;
+  if (span === 'custom' && !$('from').value) { $('from').value = daysBefore(data.today, SPAN.month); $('to').value = data.today; }
+  renderHist();
+};
+$('from').onchange = $('to').onchange = renderHist;
+$('openHist').onclick = () => { if (data) { span = 'week'; renderHist(); history.pushState(1, ''); view('hist'); } };
 $('closeHist').onclick = () => history.back();
 onpopstate = () => { if (!$('hist').hidden) view('home'); };
 $('loginForm').onsubmit = e => {
